@@ -1,0 +1,30 @@
+{
+  "allergenes": ["Gluten", "Lait", "Oeufs", "Fruits à coque", "Poisson"],
+  "ingredients": [
+    { "nom": "Pâte à crêpe", "categorie": "base", "type": "NEUTRE", "tags": ["base"], "legerete": 3, "prix": 1.5, "stock": 100, "seuil": 15, "allergenes": ["Gluten", "Lait", "Oeufs"] },
+    { "nom": "Pâte sans lait", "categorie": "base", "type": "NEUTRE", "tags": ["base"], "legerete": 3, "prix": 1.8, "stock": 60, "seuil": 10, "allergenes": ["Gluten", "Oeufs"] },
+    { "nom": "Pâte sans gluten", "categorie": "base", "type": "NEUTRE", "tags": ["base"], "legerete": 3, "prix": 2.0, "stock": 40, "seuil": 8, "allergenes": ["Lait", "Oeufs"] },
+    { "nom": "Sucre", "categorie": "garniture", "type": "SUCRE", "tags": ["sucre"], "legerete": 3, "prix": 0.3, "stock": 80, "seuil": 10, "allergenes": [] },
+    { "nom": "Chocolat noir", "categorie": "garniture", "type": "SUCRE", "tags": ["chocolat"], "legerete": 2, "prix": 1.0, "stock": 50, "seuil": 10, "allergenes": [] },
+    { "nom": "Pâte à tartiner noisette", "categorie": "garniture", "type": "SUCRE", "tags": ["chocolat"], "legerete": 1, "prix": 1.2, "stock": 40, "seuil": 8, "allergenes": ["Fruits à coque", "Lait"] },
+    { "nom": "Banane", "categorie": "fruit", "type": "SUCRE", "tags": ["fruits"], "legerete": 4, "prix": 0.8, "stock": 40, "seuil": 8, "allergenes": [] },
+    { "nom": "Fraise", "categorie": "fruit", "type": "SUCRE", "tags": ["fruits"], "legerete": 5, "prix": 1.2, "stock": 6, "seuil": 8, "allergenes": [] },
+    { "nom": "Miel", "categorie": "garniture", "type": "SUCRE", "tags": ["miel"], "legerete": 3, "prix": 0.7, "stock": 30, "seuil": 6, "allergenes": [] },
+    { "nom": "Chantilly", "categorie": "supplément", "type": "SUCRE", "tags": ["crème"], "legerete": 1, "prix": 0.9, "stock": 25, "seuil": 5, "allergenes": ["Lait"] },
+    { "nom": "Jambon", "categorie": "garniture", "type": "SALE", "tags": ["viande"], "legerete": 3, "prix": 1.3, "stock": 40, "seuil": 8, "allergenes": [] },
+    { "nom": "Fromage râpé", "categorie": "garniture", "type": "SALE", "tags": ["fromage"], "legerete": 2, "prix": 1.0, "stock": 50, "seuil": 10, "allergenes": ["Lait"] },
+    { "nom": "Oeuf", "categorie": "garniture", "type": "SALE", "tags": ["oeuf"], "legerete": 3, "prix": 0.6, "stock": 60, "seuil": 10, "allergenes": ["Oeufs"] },
+    { "nom": "Champignons", "categorie": "légume", "type": "SALE", "tags": ["légume"], "legerete": 4, "prix": 0.9, "stock": 30, "seuil": 6, "allergenes": [] },
+    { "nom": "Épinards", "categorie": "légume", "type": "SALE", "tags": ["légume"], "legerete": 5, "prix": 0.9, "stock": 30, "seuil": 6, "allergenes": [] },
+    { "nom": "Thon", "categorie": "garniture", "type": "SALE", "tags": ["poisson"], "legerete": 3, "prix": 1.5, "stock": 25, "seuil": 5, "allergenes": ["Poisson"] }
+  ],
+  "crepes": [
+    { "nom": "Crêpe sucre", "description": "La classique.", "prix": 4.0, "ingredients": ["Pâte à crêpe", "Sucre"] },
+    { "nom": "Crêpe chocolat-banane", "description": "Chocolat noir et banane fraîche.", "prix": 6.5, "ingredients": ["Pâte à crêpe", "Chocolat noir", "Banane"] },
+    { "nom": "Crêpe fraise-chantilly", "description": "Légère et fruitée.", "prix": 7.0, "ingredients": ["Pâte à crêpe", "Fraise", "Chantilly"] },
+    { "nom": "Crêpe complète", "description": "Jambon, fromage et oeuf.", "prix": 8.5, "ingredients": ["Pâte à crêpe", "Jambon", "Fromage râpé", "Oeuf"] },
+    { "nom": "Crêpe verte", "description": "Épinards, champignons et fromage.", "prix": 8.0, "ingredients": ["Pâte à crêpe", "Épinards", "Champignons", "Fromage râpé"] },
+    { "nom": "Crêpe nutella-banane", "description": "Pâte à tartiner et banane.", "prix": 7.5, "ingredients": ["Pâte à crêpe", "Pâte à tartiner noisette", "Banane"] },
+    { "nom": "Crêpe thon-fromage", "description": "Thon et fromage fondu.", "prix": 8.5, "ingredients": ["Pâte à crêpe", "Thon", "Fromage râpé"] }
+  ]
+}

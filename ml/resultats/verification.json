@@ -1,0 +1,80 @@
+[
+  {
+    "phrase": "Je veux quelque chose de sucré, pas trop lourd, avec du chocolat et des fruits.",
+    "type": {
+      "NEUTRE": 3.4204755425318236e-13,
+      "SALE": 4.973960833277618e-11,
+      "SUCRE": 0.999999999949921
+    },
+    "legerete": {
+      "COPIEUX": 4.2991621776227545e-10,
+      "LEGER": 0.9999999988924912,
+      "NEUTRE": 6.775787483585213e-10
+    }
+  },
+  {
+    "phrase": "Un truc salé et copieux avec du fromage",
+    "type": {
+      "NEUTRE": 6.130481922275104e-13,
+      "SALE": 0.9999999922768836,
+      "SUCRE": 7.722506275891532e-09
+    },
+    "legerete": {
+      "COPIEUX": 0.7799544794463239,
+      "LEGER": 0.21986479648359783,
+      "NEUTRE": 0.00018072407007135508
+    }
+  },
+  {
+    "phrase": "surprenez-moi",
+    "type": {
+      "NEUTRE": 0.9951221684857221,
+      "SALE": 0.0023740964222724245,
+      "SUCRE": 0.0025037350920065816
+    },
+    "legerete": {
+      "COPIEUX": 0.31847829623272694,
+      "LEGER": 0.20677967771798128,
+      "NEUTRE": 0.47474202604929205
+    }
+  },
+  {
+    "phrase": "une crêpe légère aux fraises",
+    "type": {
+      "NEUTRE": 0.029535919194778774,
+      "SALE": 0.008494196473850121,
+      "SUCRE": 0.9619698843313721
+    },
+    "legerete": {
+      "COPIEUX": 0.03581298608906311,
+      "LEGER": 0.8865207369641427,
+      "NEUTRE": 0.07766627694679498
+    }
+  },
+  {
+    "phrase": "j'ai très faim, un repas bien garni avec du jambon",
+    "type": {
+      "NEUTRE": 2.0650220946632422e-08,
+      "SALE": 0.9997895455129382,
+      "SUCRE": 0.0002104338368476421
+    },
+    "legerete": {
+      "COPIEUX": 0.9999999998508144,
+      "LEGER": 3.3399542168005284e-11,
+      "NEUTRE": 1.1578935217915618e-10
+    }
+  },
+  {
+    "phrase": "dessert frais svp",
+    "type": {
+      "NEUTRE": 0.02229244306543033,
+      "SALE": 0.03663172039548464,
+      "SUCRE": 0.9410758365390837
+    },
+    "legerete": {
+      "COPIEUX": 0.016204826734371906,
+      "LEGER": 0.9803599420787936,
+      "NEUTRE": 0.0034352311868352725
+    }
+  }
+]

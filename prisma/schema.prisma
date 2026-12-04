@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Clients ----------
+model User {
+  id         Int         @id @default(autoincrement())
+  nom        String
+  email      String      @unique
+  motDePasse String // hash bcrypt, jamais le mot de passe en clair
+  role       String      @default("CLIENT") // CLIENT ou ADMIN
+  createdAt  DateTime    @default(now())
+  preference Preference?
+  orders     Order[]
+}
+
+model Allergen {
+  id          Int          @id @default(autoincrement())
+  nom         String       @unique
+  preferences Preference[]
+  ingredients Ingredient[]
+}
+
+model Preference {
+  id             Int        @id @default(autoincrement())
+  typePrefere    String     @default("NEUTRE") // SUCRE, SALE ou NEUTRE
+  niveauLegerete Int        @default(3) // 1 = copieux ... 5 = très léger
+  tagsFavoris    String     @default("[]") // liste JSON : ["chocolat","fruits"]
+  userId         Int        @unique
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  allergenes     Allergen[]
+}
+
+// ---------- Menu et stock ----------
+model Ingredient {
+  id             Int                   @id @default(autoincrement())
+  nom            String                @unique
+  categorie      String
+  type           String                @default("NEUTRE") // SUCRE, SALE ou NEUTRE
+  tags           String                @default("[]") // liste JSON
+  legerete       Int                   @default(3) // 1 à 5
+  prix           Float
+  quantiteStock  Float                 @default(0)
+  seuilAlerte    Float                 @default(0)
+  disponible     Boolean               @default(true)
+  allergenes     Allergen[]
+  crepes         CrepeIngredient[]
+  lignesCommande OrderItemIngredient[]
+  mouvements     StockMovement[]
+}
+
+model Crepe {
+  id             Int               @id @default(autoincrement())
+  nom            String            @unique
+  description    String            @default("")
+  prix           Float
+  disponible     Boolean           @default(true)
+  ingredients    CrepeIngredient[]
+  lignesCommande OrderItem[]
+}
+
+model CrepeIngredient {
+  id           Int        @id @default(autoincrement())
+  quantite     Float      @default(1)
+  crepeId      Int
+  ingredientId Int
+  crepe        Crepe      @relation(fields: [crepeId], references: [id], onDelete: Cascade)
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@unique([crepeId, ingredientId])
+}
+
+model StockMovement {
+  id           Int        @id @default(autoincrement())
+  quantite     Float // positif = entrée, négatif = sortie
+  raison       String
+  date         DateTime   @default(now())
+  ingredientId Int
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+}
+
+// ---------- Commandes ----------
+model Order {
+  id            Int         @id @default(autoincrement())
+  statut        String      @default("RECUE") // RECUE, EN_PREPARATION, PRETE, TERMINEE
+  total         Float       @default(0)
+  mode          String      @default("SUR_PLACE") // SUR_PLACE ou A_EMPORTER
+  dateCreation  DateTime    @default(now())
+  dateMiseAJour DateTime    @updatedAt
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id])
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id           Int                   @id @default(autoincrement())
+  quantite     Int                   @default(1)
+  prixUnitaire Float
+  orderId      Int
+  crepeId      Int? // vide si le client a composé sa propre crêpe
+  order        Order                 @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  crepe        Crepe?                @relation(fields: [crepeId], references: [id], onDelete: SetNull)
+  ingredients  OrderItemIngredient[]
+}
+
+model OrderItemIngredient {
+  id           Int        @id @default(autoincrement())
+  quantite     Float      @default(1)
+  orderItemId  Int
+  ingredientId Int
+  orderItem    OrderItem  @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@unique([orderItemId, ingredientId])
+}
